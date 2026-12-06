@@ -61,7 +61,7 @@ The dashboard's observed-concentration comparison is a separate benchmark, not a
 
 Before replacing a model, evaluate the candidate and active model on the same later, untouched period. Keep training, threshold calibration, and evaluation separate; record coverage and pollutant-unit errors as well as flag rates. Preserve the previous active version for rollback. Bootstrap commands only initialize missing pointers and cannot replace an existing active model.
 
-See the [latest operational review](docs/operational-review.md) for the dated checks and retraining assessment.
+The [December 6 operational review](docs/operational-review.md) confirms complete November 2–29 coverage for all three models. It includes current reconstruction metrics and a closer look at variable LSTM errors. The [weekly metric snapshot](docs/performance-metrics.csv) records MAE, RMSE, bias, flags, and model versions. The dashboard also calculates these metrics by week from retained live scores and offers a CSV download. These dated results do not replace ongoing performance review.
 
 ## Deployment and further reading
 

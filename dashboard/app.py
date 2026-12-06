@@ -143,6 +143,21 @@ with weekly_tab:
         st.dataframe(shown[columns], hide_index=True, width="stretch")
         st.download_button("Download displayed scores", shown[columns].to_csv(index=False), file_name="air-quality-scores.csv", mime="text/csv")
         reconstruction_comparison(shown, "weekly-comparison")
+        if source == 'Weekly observations' and {'pm25_reconstructed', 'ozone_reconstructed'}.issubset(shown.columns):
+            st.subheader('Weekly reconstruction performance')
+            st.caption('Errors use observed concentrations. Bias is reconstructed minus observed. Weeks start Monday; coverage is scored days out of seven. These metrics do not measure event-detection accuracy.')
+            weekly = shown.copy()
+            weekly['Week starting'] = pd.to_datetime(weekly.date).dt.to_period('W-SUN').dt.start_time
+            rows = []
+            for (week, version), group in weekly.groupby(['Week starting', 'model_version']):
+                row = {'Week starting': week.date(), 'Model version': version, 'Days scored': len(group), 'Flags': int(group.anomaly.sum())}
+                for label, actual, reconstructed in [('PM2.5 (µg/m³)', 'pm25', 'pm25_reconstructed'), ('Ozone (ppb)', 'ozone_8hr_max', 'ozone_reconstructed')]:
+                    error = group[reconstructed] - group[actual]
+                    row.update({f'{label} MAE': error.abs().mean(), f'{label} RMSE': error.pow(2).mean() ** .5, f'{label} bias': error.mean()})
+                rows.append(row)
+            performance = pd.DataFrame(rows).sort_values('Week starting', ascending=False)
+            st.dataframe(performance, hide_index=True, width='stretch')
+            st.download_button('Download weekly performance', performance.to_csv(index=False), file_name='weekly-performance.csv', mime='text/csv')
 
 with historical_tab:
     st.subheader("Historical days flagged by the model")

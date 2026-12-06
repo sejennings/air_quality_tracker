@@ -4,7 +4,7 @@ Status: validation, initial training, weekly scoring, daily cleanup and the publ
 
 Public dashboard: https://air-quality-dashboard-236256523935.us-east1.run.app
 
-The first weekly run scored all seven days of September 28–October 4, 2026. Weekly scoring runs Monday at 08:00 America/New_York for the previous Monday–Sunday. Cleanup runs daily at 05:00. Each active model is retained between runs; weekly scoring does not retrain it.
+The [December 6 operational review](../../docs/operational-review.md) records complete scoring coverage for all three models over November 2–29, 2026, with current errors and retraining considerations. Weekly scoring runs Monday at 08:00 America/New_York for the previous Monday–Sunday. Cleanup runs daily at 05:00. Each active model is retained between runs; weekly scoring does not retrain it.
 
 ## Runtime layout
 
